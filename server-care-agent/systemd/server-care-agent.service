@@ -1,0 +1,15 @@
+[Unit]
+Description=Server Care Agent - Security & Maintenance
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/server-care-agent
+ExecStart=/opt/server-care-agent/venv/bin/python /opt/server-care-agent/agent.py
+User=root
+Group=root
+Nice=10
+IOSchedulingClass=best-effort
+
+[Install]
+WantedBy=multi-user.target

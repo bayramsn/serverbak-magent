@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Server Care Agent periodically
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+Persistent=true
+Unit=server-care-agent.service
+
+[Install]
+WantedBy=timers.target

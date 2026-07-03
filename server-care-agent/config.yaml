@@ -1,0 +1,97 @@
+server:
+  name: "company-prod-server"
+  environment: "production"
+  timezone: "Europe/Istanbul"
+
+thresholds:
+  cpu_warning: 85
+  ram_warning: 85
+  disk_warning: 80
+  disk_critical: 90
+  load_warning: 4.0
+
+checks:
+  system_health: true
+  services: true
+  updates: true
+  logs: true
+  security: true
+  firewall: true
+  fail2ban: true
+  ssl: true
+  docker: true
+  database: true
+  backups: true
+  file_integrity: false
+  lynis: false
+
+services:
+  nginx:
+    enabled: true
+    auto_restart: true
+    critical: true
+  apache2:
+    enabled: false
+    auto_restart: false
+    critical: false
+  mysql:
+    enabled: true
+    auto_restart: false # Database asla otomatik restart edilmez!
+    critical: true
+  docker:
+    enabled: true
+    auto_restart: true
+    critical: true
+
+maintenance:
+  apt_update: true
+  apt_clean: true
+  autoremove: false
+  journal_vacuum_days: 7
+  clean_tmp_files: false
+  max_log_size_mb: 500
+
+updates:
+  check_available_updates: true
+  auto_security_updates: false
+  auto_full_upgrade: false
+  require_approval_for_kernel: true
+  require_approval_for_database: true
+
+security:
+  check_ssh_root_login: true
+  check_ssh_password_auth: true
+  check_ufw_status: true
+  check_open_ports: true
+  check_fail2ban: true
+  check_failed_logins: true
+  check_sudo_events: true
+  check_new_users: true
+  check_world_writable_files: false
+  check_suid_files: false
+  check_critical_file_permissions: true
+  suspicious_login_threshold: 10
+
+ssl:
+  domains:
+    - "example.com"
+  expiry_warning_days: 15
+
+backups:
+  enabled: true
+  paths:
+    - "/var/backups"
+    - "/opt/backups"
+  max_age_hours: 24
+
+notifications:
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+
+risk_policy:
+  auto_fix_low_risk: true
+  auto_fix_medium_risk: false
+  auto_fix_high_risk: false
+  auto_fix_critical_risk: false
