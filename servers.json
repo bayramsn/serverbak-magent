@@ -1,0 +1,41 @@
+{
+  "servers": [
+    {
+      "hostname": "your-server-ip",
+      "username": "root",
+      "port": 22,
+      "ssh_key_path": "~/.ssh/id_rsa",
+      "tags": ["production", "web"],
+      "environment": "production",
+      "backup_enabled": true,
+      "auto_maintenance": true,
+      "notification_enabled": true
+    }
+  ],
+  "global_config": {
+    "notifications": {
+      "telegram": {
+        "enabled": false,
+        "bot_token": "",
+        "chat_id": ""
+      },
+      "email": {
+        "enabled": false,
+        "smtp_server": "",
+        "smtp_port": 587,
+        "username": "",
+        "password": "",
+        "recipients": []
+      }
+    },
+    "ssl_domains": ["example.com"],
+    "thresholds": {
+      "cpu_warning": 80,
+      "cpu_critical": 95,
+      "memory_warning": 80,
+      "memory_critical": 95,
+      "disk_warning": 80,
+      "disk_critical": 95
+    }
+  }
+}
